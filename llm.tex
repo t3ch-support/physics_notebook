@@ -1,0 +1,180 @@
+\documentclass{article}
+\usepackage{amsmath}   % equations
+\usepackage{amssymb}   % \mathbb, also loads amsfonts
+\usepackage{graphicx}  % images
+\usepackage{array}     % for \raggedright\arraybackslash in tabular
+\usepackage{booktabs}
+\usepackage{cleveref}
+\title{LLM Physics Discussion Notes}
+\pdfminorversion=7
+\pdfobjcompresslevel=0
+\begin{document}
+
+\maketitle
+
+\subsection*{1.9.4 Check: Relating $P$, $\rho$, and $l$}
+Careful with two things in $P = \frac{1}{3}\rho v^2$:
+\begin{itemize}
+    \item \textbf{Direct vs.\ inverse scaling:} $P$ scales \emph{directly} with density $\rho$, not inversely---more molecules packed in ($\rho$ up) means more hits on the wall ($P$ up). It is $l$ that scales \emph{inversely} with $P$: since $l = \frac{m}{\rho A}$ and $\rho \propto P$, lowering the pressure makes $l$ longer.
+    \item \textbf{Keep $v^2$:} Solving $P = \frac{1}{3}\rho v^2$ for $\rho$ gives
+    $$\rho = \frac{3P}{v^2}$$
+    (dropping $v^2$ would break the units).
+\end{itemize}
+Substituting $\rho = \frac{3P}{v^2}$ into $l = \frac{m}{\rho A}$ gives
+$$l = \frac{m v^2}{3 P A}$$
+which shows that at constant temperature ($v^2$ constant), $l \propto \frac{1}{P}$.
+
+Knowing that $l \propto \frac{1}{P}$, how can you use your result from 1.9.3 (where you already know $l$ at $P = 1\text{ atm}$) to find $P$ when $l = 1\text{ m}$?
+
+\subsection*{1.9.4 Clarification: Why $l = \frac{m v^2}{3PA}$ means $l \propto \frac{1}{P}$}
+\textbf{How:} Look at all the pieces in
+$$l = \frac{m v^2}{3 P A} = \left(\frac{m v^2}{3 A}\right) \cdot \frac{1}{P}$$
+Every piece inside the parentheses is constant:
+\begin{itemize}
+    \item $m$ is fixed (same $O_2$ molecules).
+    \item $v^2$ is fixed (same temperature, $20^\circ\text{C}$).
+    \item $3$ and $A = \pi d^2$ are fixed.
+\end{itemize}
+Calling that constant $C = \frac{m v^2}{3A}$, the equation is simply $l = \frac{C}{P}$, which is written as $l \propto \frac{1}{P}$ (``$l$ is inversely proportional to $P$'').
+
+\textbf{Why:} Because we don't know $v^2$ numerically! Grouping the constants into $C$ shows that if you only change $P$ (at constant temperature), $l$ and $P$ trade off inversely without ever needing to compute $v^2$.
+
+\subsection*{1.9.4 Check: Unit Conversion and Inverse Scaling}
+Two things to watch carefully here:
+\begin{enumerate}
+    \item \textbf{Unit conversion ($\text{cm} \to \text{m}$):} Since $1\text{ m} = 100\text{ cm} = 10^2\text{ cm}$, converting $1.77\times 10^{-5}\text{ cm}$ to meters divides by $10^2$ (not $10^3$):
+    $$1.77\times 10^{-5}\text{ cm} = 1.77\times 10^{-7}\text{ m}$$
+    \item \textbf{Direction of scaling:} Because $l = \frac{C}{P}$ (or equivalently $P \cdot l = C = \text{constant}$), $l$ and $P$ move in \emph{opposite} directions. If you multiply $l$ by a factor $k$ to scale it up to $1\text{ m}$, you must \textbf{divide} $P$ by that same factor $k$ (not multiply!) so the product $P \cdot l$ stays constant---a longer mean free path requires a \emph{lower} pressure.
+\end{enumerate}
+
+\subsection*{1.9.4 Check: Final Pressure Estimate}
+Yes! With $P_0 = 1\text{ atm}$ as the starting pressure, scaling $l_0 = 1.77\times 10^{-7}\text{ m}$ up by $k = \frac{10^7}{1.77}$ means dividing $P_0$ by $k$:
+$$P = \frac{P_0}{10^7 / 1.77} = \left(\frac{P_0}{10^7}\right)\cdot 1.77 = \left(\frac{1\text{ atm}}{10^7}\right)\cdot 1.77 \approx 1.77\times 10^{-7}\text{ atm}$$
+Quick sanity check: $P \cdot l = (1.77\times 10^{-7}\text{ atm})(1\text{ m}) = (1\text{ atm})(1.77\times 10^{-7}\text{ m}) = P_0 \cdot l_0$.
+
+\subsection*{1.10 Check: Collision Cylinder for the Argon Layer}
+Yes! Each potassium atom moving straight through the $t = 1.0\text{ mm}$ argon layer sweeps out a collision cylinder of length $t$ and cross-sectional area $A$ (so its volume is $V_{\text{cyl}} = A \cdot t$).
+
+One small distinction from 1.9: we don't need to know the potassium atom's size in advance, because the cylinder's cross-sectional area \emph{is} the effective target area $A$ per argon atom that we're solving for.
+
+\subsection*{1.10 Clarification: Why We Don't Need the Potassium Atom's Size}
+Physically, the effective target area $A = \pi (r_{\text{K}} + r_{\text{Ar}})^2$ \emph{does} depend on both the potassium and argon radii. However, in 1.9 we knew $d$ and had to compute $A = \pi d^2$, whereas here $A$ itself is the unknown we are asked to find. Since the $3.0\%$ beam reduction, thickness $t$, and pressure $P$ determine $A$ directly, we never need $r_{\text{K}}$ or $r_{\text{Ar}}$ separately.
+
+\subsection*{1.10 Clarification: Why $A = \pi (r_{\text{K}} + r_{\text{Ar}})^2$}
+Two spheres of radii $r_{\text{K}}$ and $r_{\text{Ar}}$ touch (collide) whenever their centers pass within a distance $R = r_{\text{K}} + r_{\text{Ar}}$ of each other. That defines a circular target of radius $R$ around each argon atom, with area:
+$$A = \pi R^2 = \pi (r_{\text{K}} + r_{\text{Ar}})^2$$
+(It is the exact same geometry as 1.9.3, where both molecules were $O_2$ with $r = d/2$, giving $R = d/2 + d/2 = d$ and $A = \pi d^2$.)
+
+\subsection*{1.10 Visual Picture: Darts and Bull's-Eyes}
+\begin{itemize}
+    \item \textbf{The beam:} Picture a straight, parallel shower of tiny darts (potassium atoms) all flying in the exact same direction, like rain falling straight down onto a flat roof.
+    \item \textbf{The argon layer:} Picture a thin, flat slab of space, $t = 1.0\text{ mm}$ thick, with argon atoms floating sparsely inside it.
+    \item \textbf{Effective target area $A$:} Shrink each potassium atom down to a \emph{point} (a zero-width dart), and puff up each argon atom into a flat circular \emph{bull's-eye target} of area $A$ facing the beam. A potassium dart is knocked out of the beam if and only if its straight-line path hits inside one of these bull's-eyes.
+    \item \textbf{Head-on view:} Looking straight down the beam at a flat window of area $S$ through the $1.0\text{ mm}$ slab, you see all the argon bull's-eyes in that volume projected onto the window. Because the gas is very thin ($6.0\times 10^{-4}\text{ mmHg}$), the bull's-eyes barely overlap, and together they block \textbf{$3.0\%$ of the window's area}---which is why $3.0\%$ of the beam is lost.
+\end{itemize}
+
+\subsection*{1.10 Next Step: Find the Argon Number Density $n_{\text{Ar}}$}
+To know how many bull's-eyes are in the $1.0\text{ mm}$ slab, first find the number density $n_{\text{Ar}}$ (argon atoms per $\text{cm}^3$) at $P = 6.0\times 10^{-4}\text{ mmHg}$ by scaling from $n_G \approx 2\times 10^{19}\text{ cm}^{-3}$ at $1\text{ atm} = 760\text{ mmHg}$.
+
+\subsection*{1.10 Reminder: Where $n_G$ at $1\text{ atm}$ Came From}
+That's your result from 1.9.1: using $\rho_G = 0.001\text{ g/cm}^3$ and $m \approx 5.3\times 10^{-23}\text{ g}$ at NTP ($20^\circ\text{C}$, $1\text{ atm}$), you found
+$$n_G = \frac{\rho_G}{m} \approx 1.9\times 10^{19}\text{ cm}^{-3} \approx 2\times 10^{19}\text{ cm}^{-3}$$
+(At the same temperature and pressure, any ideal gas—including argon—has this same number density.)
+
+\subsection*{1.10 Check: Scaling $n_G$ to $n_{\text{Ar}}$}
+Yes, exactly! Since $P = n_G \cdot C$ with $C = \frac{1}{3}m v^2$ constant (at constant temperature), $P$ and $n_G$ are directly proportional. Multiplying by the pressure ratio $\frac{6.0\times 10^{-4}\text{ mmHg}}{760\text{ mmHg}}$ scales $n_G = 2\times 10^{19}\text{ cm}^{-3}$ directly to $n_{\text{Ar}}$:
+$$n_{\text{Ar}} = \left(\frac{6.0\times 10^{-4}\text{ mmHg}}{760\text{ mmHg}}\right) \cdot 2\times 10^{19}\text{ cm}^{-3} \approx 1.58\times 10^{13}\text{ atoms/cm}^3$$
+
+\subsection*{1.10 Check: Argon Atoms in the Collision Cylinder}
+Yes! The intersection of the potassium collision cylinder with the $t = 1.0\text{ mm} = 0.10\text{ cm}$ argon layer has volume $V_{\text{cyl}} = A \cdot t$. Multiplying by $n_{\text{Ar}}$ gives the average number of argon atoms inside that cylinder:
+$$N_{\text{in cyl}} = n_{\text{Ar}} \cdot A \cdot t$$
+Since $3.0\%$ ($0.03$) of the beam is knocked out, this average number of argon atoms in the cylinder is $0.03$.
+
+\subsection*{1.10 Variable Labels for $N_{\text{in cyl}} = n_{\text{Ar}} \cdot A \cdot t = 0.03$}
+\begin{itemize}
+    \item $N_{\text{in cyl}}$: average number of argon atoms inside one potassium collision cylinder (dimensionless; $= 0.03$ because $3.0\%$ of the beam collides).
+    \item $n_{\text{Ar}}$: number density of argon atoms ($\approx 1.58\times 10^{13}\text{ atoms/cm}^3$).
+    \item $A$: effective target area per argon atom (the unknown we are solving for, in $\text{cm}^2$).
+    \item $t$: thickness of the argon gas layer ($1.0\text{ mm} = 0.10\text{ cm}$).
+\end{itemize}
+
+\subsection*{1.10 Check: Solving for $A$}
+Yes, rearranging $n_{\text{Ar}} \cdot A \cdot t = 0.03$ gives:
+$$A = \frac{0.03}{t \cdot n_{\text{Ar}}}$$
+Plugging in $t = 1.0\text{ mm} = 0.10\text{ cm}$ and $n_{\text{Ar}} \approx 1.58\times 10^{13}\text{ cm}^{-3}$:
+$$A \approx \frac{0.03}{(0.10\text{ cm})(1.58\times 10^{13}\text{ cm}^{-3})} = \frac{0.03}{1.58\times 10^{12}\text{ cm}^{-2}} \approx 1.9\times 10^{-14}\text{ cm}^2$$
+
+\subsection*{1.10 Clarification: Where the Potassium Diameter Went}
+The potassium diameter \emph{is} included---it is baked inside $A = \pi(r_{\text{K}} + r_{\text{Ar}})^2$:
+\begin{itemize}
+    \item If potassium were larger, more than $3.0\%$ of the beam would collide, and $A = \frac{0.03}{t \cdot n_{\text{Ar}}}$ would come out larger.
+    \item We don't need $r_{\text{K}}$ separately only because the problem asks for the \textbf{combined} effective target area $A$ (not for $r_{\text{Ar}}$ alone---if it asked for $r_{\text{Ar}}$, we would need $r_{\text{K}}$ to subtract it out).
+\end{itemize}
+
+\subsection*{1.10 Vocab: ``Effective Target Area $A$ per Argon Atom''}
+\begin{itemize}
+    \item \textbf{``Effective target area'':} The actual area of an argon atom alone is $\pi r_{\text{Ar}}^2$, but \emph{effective} means ``the area it effectively presents to the incoming potassium atom''---which is $\pi(r_{\text{K}} + r_{\text{Ar}})^2$ because the potassium atom also has radius $r_{\text{K}}$.
+    \item \textbf{``Per argon atom'':} Billions of argon atoms in the slab together block $3.0\%$ of the beam. ``Per argon atom'' just means the target area $A$ of \emph{one single} argon atom (not the total blocked area of all the argon atoms combined).
+\end{itemize}
+
+\subsection*{1.10 Elaboration: Basketballs, Bowling Balls, and ``Per Argon Atom''}
+\begin{itemize}
+    \item \textbf{Effective target area:} Imagine throwing a basketball (potassium, radius $r_{\text{K}}$) at a bowling ball (argon, radius $r_{\text{Ar}}$). If the basketball's center passes just outside the bowling ball's own radius $r_{\text{Ar}}$, their edges still \emph{clip} each other. To miss completely, the basketball's center must stay outside a larger circle of radius $r_{\text{K}} + r_{\text{Ar}}$---so to the incoming beam, each argon atom \emph{effectively} acts like a target of area $A = \pi(r_{\text{K}} + r_{\text{Ar}})^2$.
+    \item \textbf{Per argon atom (with numbers):} Suppose the beam has cross-section $1\text{ cm}^2$ passing through the $t = 0.10\text{ cm}$ slab. That $0.10\text{ cm}^3$ volume holds $1.58\times 10^{12}$ argon atoms, which together block $3.0\%$ of the beam ($0.03\text{ cm}^2$ total). Dividing that total blocked area by the number of argon atoms gives the area \emph{per argon atom}:
+    $$A = \frac{0.03\text{ cm}^2}{1.58\times 10^{12}\text{ atoms}} \approx 1.9\times 10^{-14}\text{ cm}^2/\text{atom}$$
+\end{itemize}
+
+\subsection*{1.11 Definition: Avogadro's Number $N_A$}
+\begin{itemize}
+    \item \textbf{What it is:} $N_A$ is the number of particles (atoms, molecules, or $\text{NaCl}$ formula units) in \textbf{1 mole} of a substance ($\approx 6.022\times 10^{23}\text{ mol}^{-1}$).
+    \item \textbf{What it's used for:} It bridges the microscopic scale (1 molecule) and the macroscopic scale (1 mole in grams):
+    $$M\;(\text{g/mol}) = N_A \cdot m\;(\text{g/molecule})$$
+\end{itemize}
+
+\subsection*{1.11 Definition: The Angstrom ($\text{\AA}$)}
+An \textbf{angstrom} ($\text{\AA}$) is a unit of length used for atomic/molecular scales:
+$$1\text{ \AA} = 10^{-10}\text{ m} = 10^{-8}\text{ cm} = 0.1\text{ nm}$$
+So the nearest-neighbor spacing is $a = 2.820\text{ \AA} = 2.820\times 10^{-8}\text{ cm}$.
+
+\subsection*{1.11 Check: $N_A = M_{\text{NaCl}} / m_{\text{NaCl}}$}
+That's completely right! If we know the mass $m_{\text{NaCl}}$ of a single $\text{NaCl}$ unit in grams, then
+$$N_A = \frac{M_{\text{NaCl}}}{m_{\text{NaCl}}}$$
+gives Avogadro's number directly. The only question is how to find $m_{\text{NaCl}}$ without already knowing $N_A$---and that's what the crystal spacing ($2.820\text{ \AA}$) and density ($\rho_{\text{NaCl}} = 2.17\text{ g/cm}^3$) give us.
+
+\subsection*{1.11 Geometry: The $\text{NaCl}$ Cubic Lattice}
+Yes! Picture a 3D grid of cubes of side length $a = 2.820\text{ \AA}$ (volume $a^3$ each). Because $\text{Na}^+$ and $\text{Cl}^-$ ions alternate at the corners of the grid, each little cube of volume $a^3$ holds \textbf{1 ion} on average---so one $\text{NaCl}$ pair (2 ions) occupies \textbf{2 cubes}, i.e., volume $V_{\text{NaCl}} = 2a^3$.
+
+\subsection*{1.11 Check: Mass of One $\text{NaCl}$ Unit}
+Yes! Multiplying $V_{\text{NaCl}} = 2a^3$ (with $a = 2.820\times 10^{-8}\text{ cm}$ so the units are $\text{cm}^3$) by $\rho_{\text{NaCl}} = 2.17\text{ g/cm}^3$ gives the mass $m_{\text{NaCl}}$ of one $\text{NaCl}$ unit in grams:
+$$m_{\text{NaCl}} = \rho_{\text{NaCl}} \cdot 2a^3$$
+
+\subsection*{1.11 Calculation: Avogadro's Number $N_A$}
+\begin{align*}
+V_{\text{NaCl}} &= 2a^3 = 2\,(2.820\times 10^{-8}\text{ cm})^3 \approx 4.485\times 10^{-23}\text{ cm}^3 \\
+m_{\text{NaCl}} &= \rho_{\text{NaCl}} \cdot V_{\text{NaCl}} = (2.17\text{ g/cm}^3)(4.485\times 10^{-23}\text{ cm}^3) \approx 9.733\times 10^{-23}\text{ g} \\
+N_A &= \frac{M_{\text{NaCl}}}{m_{\text{NaCl}}} = \frac{58.44\text{ g/mol}}{9.733\times 10^{-23}\text{ g}} \approx 6.00\times 10^{23}\text{ mol}^{-1}
+\end{align*}
+
+\subsection*{1.11 Clarification: Ions and the $\text{NaCl}$ Checkerboard}
+\begin{itemize}
+    \item \textbf{What is an ion?} An atom that has gained or lost electrons, giving it a net electric charge. Sodium ($\text{Na}$) loses 1 electron to become $\text{Na}^+$, and chlorine ($\text{Cl}$) gains 1 electron to become $\text{Cl}^-$. Because opposite charges attract in a $1:1$ ratio, each $\text{NaCl}$ unit consists of \textbf{2 ions} ($\text{Na}^+$ and $\text{Cl}^-$).
+    \item \textbf{Why they alternate in a 3D checkerboard:} Opposite charges attract and like charges repel, so each $\text{Na}^+$ surrounds itself with $\text{Cl}^-$ nearest neighbors (and vice versa). In a cubic grid, that forms a 3D checkerboard ($\text{Na}^+ - \text{Cl}^- - \text{Na}^+ - \text{Cl}^-$)---which is also shown in Feynman's \emph{Lectures} (Vol.\ I, Ch.\ 1) for salt crystals.
+\end{itemize}
+
+\subsection*{1.11 Clarification: Electron Transfer ($\text{Na}^+$ and $\text{Cl}^-$)}
+A neutral atom has equal numbers of protons ($+$) and electrons ($-$). When $\text{Na}$ and $\text{Cl}$ meet, one outer electron literally transfers from $\text{Na}$ to $\text{Cl}$:
+\begin{itemize}
+    \item $\text{Na}$ now has 1 fewer electron than protons $\Rightarrow$ net charge $+1$ ($\text{Na}^+$).
+    \item $\text{Cl}$ now has 1 extra electron compared to protons $\Rightarrow$ net charge $-1$ ($\text{Cl}^-$).
+\end{itemize}
+
+\subsection*{1.12 Definition: Radium ``in Equilibrium with Its Disintegration Products''}
+\begin{itemize}
+    \item \textbf{Disintegration products:} Radium ($\text{Ra}$) is radioactive and decays through a chain of daughter elements (radon, polonium, lead, etc.), emitting \textbf{alpha ($\alpha$) particles}---which are helium nuclei that pick up 2 electrons to become \textbf{helium atoms}.
+    \item \textbf{In equilibrium:} In a sealed sample, the daughter products also decay at the same steady rate they are produced, so the total helium production rate per gram of radium stays constant ($13.6\times 10^{10}\text{ atoms/(s}\cdot\text{g)}$).
+\end{itemize}
+
+\subsection*{1.12 Meaning: ``Disintegration of $192\text{ mg}$ of Radium''}
+That is the second measurement: a $192\text{ mg}$ ($0.192\text{ g}$) sample of radium produced $0.0824\text{ mm}^3$ of helium gas per day at STP. Comparing the \textbf{number of atoms} produced (from the first rate) with the \textbf{volume of gas} produced (from this second rate) for the same mass and time gives $N_H$ (atoms per $\text{cm}^3$ at STP).
+
+\end{document}

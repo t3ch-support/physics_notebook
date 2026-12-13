@@ -146,20 +146,65 @@ Every atom's velocity can be split into two independent pieces:
 
 \subsubsection{Estimate the average distance $l$ an air molecule should travel between collisions at normal temperature and pressure (NTP, $20^\circ$C at 1 atm). This distance is called the mean free path.}
 \begin{itemize}
-    \item
+    \item Set up a collision cylinder for a moving $O_2$ molecule of diameter $d \approx 3\times 10^{-8}\text{ cm}$ (radius $r = d/2$). A collision occurs whenever another molecule's center passes within $r + r = d$ of the moving molecule's center, so the collision cylinder has radius $d$ (diameter $2d$).
+    \item Recall the number density of air molecules at NTP from 1.9.1: $n_G \approx 1.9\times 10^{19}\text{ cm}^{-3} \approx 2\times 10^{19}\text{ molecules/cm}^3$.
+    \item Define the collision cross-sectional area using $d \approx 3\times 10^{-8}\text{ cm}$ from above: $A_{\text{collision}} = \pi d^2 = \pi (3\times 10^{-8}\text{ cm})^2 \approx 2.83\times 10^{-15}\text{ cm}^2$.
+    \item Invert $n_G$ to find the volume occupied per molecule: $\frac{1}{n_G} \approx \frac{1}{2\times 10^{19}\text{ molecules/cm}^3} = 5\times 10^{-20}\text{ cm}^3/\text{molecule}$.
+    \item Set the collision cylinder volume $V_{\text{cylinder}} = A_{\text{collision}} \cdot l$ equal to the volume per molecule so it contains 1 molecule on average, and solve for $l$:
+    $$l = \frac{V_{\text{cylinder}}}{A_{\text{collision}}} \approx \frac{5\times 10^{-20}\text{ cm}^3}{2.83\times 10^{-15}\text{ cm}^2} \approx 1.77\times 10^{-5}\text{ cm} \approx 180\text{ nm}$$
 \end{itemize}
 
 \subsubsection{Estimate at what pressure $P$, in normal atmospheres, a vacuum system should be operated in order that the mean free path be about one meter.}
 \begin{itemize}
+    \item Start from $l = \frac{V_{\text{per molecule}}}{A_{\text{collision}}}$. Since $A_{\text{collision}} = \pi d^2$ only depends on the size of an $O_2$ molecule, it stays constant, so changing $l$ means changing $V_{\text{per molecule}}$ (controlled by pressure $P$, assuming constant temperature).
+    \item Substitute $V_{\text{per molecule}} = \frac{1}{n_G}$ and $n_G = \frac{\rho}{m}$ (so $\frac{1}{n_G} = \frac{m}{\rho}$):
+    $$l = \frac{1}{n_G A_{\text{collision}}} = \frac{m}{\rho A_{\text{collision}}}$$
+    \item Relate density $\rho$ to pressure $P$ using $P = \frac{1}{3}\left(\frac{N}{V}\right)m v^2 = \frac{1}{3} n_G m v^2 = \frac{1}{3}\rho v^2$, which gives $\rho = \frac{3P}{v^2}$ (keeping $v^2$ so units match).
+    \item Substitute $\rho = \frac{3P}{v^2}$ into $l$:
+    $$l = \frac{m v^2}{3 P A_{\text{collision}}} = \left(\frac{m v^2}{3 A_{\text{collision}}}\right)\cdot \frac{1}{P}$$
+    Since $m$, $v^2$ (constant temperature), $3$, and $A_{\text{collision}}$ are all constants, $l \propto \frac{1}{P}$ (equivalently $P \cdot l = \text{constant}$), so we don't need to know $v^2$ numerically.
+    \item Convert the NTP mean free path from 1.9.3 (at $P_0 = 1\text{ atm}$) to meters:
+    $$l_0 \approx 1.77\times 10^{-5}\text{ cm} = 1.77\times 10^{-7}\text{ m}$$
+    \item To scale $l_0$ up to $1\text{ m}$, multiply $l_0$ by $\frac{10^7}{1.77}$. Since $l$ and $P$ are inversely proportional, divide $P_0 = 1\text{ atm}$ by the same factor:
+    $$P = \frac{P_0}{10^7 / 1.77} = \left(\frac{1\text{ atm}}{10^7}\right)\cdot 1.77 \approx 1.77\times 10^{-7}\text{ atm}$$
+\end{itemize}
+
+\subsection{The intensity of a collimated, parallel beam of potassium atoms is reduced $3.0\%$ by a layer of argon gas $1.0\text{ mm}$ thick at a pressure of $6.0\times 10^{-4}\text{ mmHg}$. Calculate the effective target area $A$ per argon atom.}
+\begin{itemize}
+    \item \textbf{Definitions:} Intensity is the number of particles per second (or per unit area per second), and \emph{collimated} means all the potassium atoms are moving along the same parallel path straight through the $1.0\text{ mm}$ argon layer.
+    \item Before entering the argon layer, the beam has intensity $I_0$, and after passing through it, the intensity is $0.97\,I_0$ ($3.0\%$ of the beam is lost to collisions).
+    \item Picture each potassium atom as a point dart sweeping out a collision cylinder of cross-sectional area $A$ (the effective target area per argon atom) through the $t = 1.0\text{ mm} = 0.10\text{ cm}$ argon layer, giving cylinder volume $V_{\text{cyl}} = A \cdot t$.
+    \item Find the argon number density $n_{\text{Ar}}$ at $P = 6.0\times 10^{-4}\text{ mmHg}$ by scaling from $n_G \approx 2\times 10^{19}\text{ cm}^{-3}$ at $1\text{ atm} = 760\text{ mmHg}$ (since $P = n_G \cdot C$ with $C = \frac{1}{3}mv^2$ constant at constant temperature):
+    $$n_{\text{Ar}} = \left(\frac{6.0\times 10^{-4}\text{ mmHg}}{760\text{ mmHg}}\right)\cdot 2\times 10^{19}\text{ cm}^{-3} \approx 1.58\times 10^{13}\text{ atoms/cm}^3$$
+    \item Multiply $n_{\text{Ar}}$ by $V_{\text{cyl}} = A \cdot t$ to get the average number of argon atoms inside the collision cylinder, which equals the $3.0\%$ ($0.03$) collision fraction:
+    $$N_{\text{in cyl}} = n_{\text{Ar}} \cdot A \cdot t = 0.03$$
+    \item Solve for $A$:
+    $$A = \frac{0.03}{t \cdot n_{\text{Ar}}} \approx \frac{0.03}{(0.10\text{ cm})(1.58\times 10^{13}\text{ cm}^{-3})} \approx 1.9\times 10^{-14}\text{ cm}^2$$
+    \item \textbf{Why ``effective target area per argon atom'':} $A = \pi(r_{\text{K}} + r_{\text{Ar}})^2$ is the \emph{effective} area each argon atom presents to an incoming potassium atom (just like a basketball of radius $r_{\text{K}}$ and a bowling ball of radius $r_{\text{Ar}}$ clip if their centers pass within $r_{\text{K}} + r_{\text{Ar}}$). Equivalently, for a $1\text{ cm}^2$ beam through the $0.10\text{ cm}$ slab, $1.58\times 10^{12}$ argon atoms together block $0.03\text{ cm}^2$ ($3.0\%$), so dividing $0.03\text{ cm}^2$ by $1.58\times 10^{12}$ atoms gives $A \approx 1.9\times 10^{-14}\text{ cm}^2$ \emph{per argon atom}.
+\end{itemize}
+
+\subsection{X-ray diffraction studies show that $\text{NaCl}$ crystals have a cubic lattice, with a spacing of $2.820\text{ \AA}$ between nearest neighbors. Look up the density and molecular weight of $\text{NaCl}$ and calculate Avogadro's number $N_A$. (This is one of the most precise experimental methods for determining $N_A$.)}
+\begin{itemize}
+    \item Define the known macroscopic properties of $\text{NaCl}$: density $\rho_{\text{NaCl}} = 2.17\text{ g/cm}^3$ and molecular weight $M_{\text{NaCl}} = 58.44\text{ g/mol}$.
+    \item Convert the nearest-neighbor spacing to centimeters ($1\text{ \AA} = 10^{-8}\text{ cm}$): $a = 2.820\text{ \AA} = 2.820\times 10^{-8}\text{ cm}$.
+    \item Picture the crystal as a 3D grid of cubes of side $a$ (volume $a^3$ each). When $\text{Na}$ and $\text{Cl}$ meet, one outer electron transfers from $\text{Na}$ to $\text{Cl}$, forming positively charged $\text{Na}^+$ and negatively charged $\text{Cl}^-$ ions. Because opposite charges attract and like charges repel, $\text{Na}^+$ and $\text{Cl}^-$ alternate at the corners in a 3D checkerboard, so each cube holds 1 ion on average and one $\text{NaCl}$ pair (2 ions) occupies 2 cubes:
+    $$V_{\text{NaCl}} = 2a^3 = 2\,(2.820\times 10^{-8}\text{ cm})^3 \approx 4.485\times 10^{-23}\text{ cm}^3$$
+    \item Multiply by the density $\rho_{\text{NaCl}}$ to find the mass $m_{\text{NaCl}}$ of a single $\text{NaCl}$ unit in grams:
+    $$m_{\text{NaCl}} = \rho_{\text{NaCl}} \cdot V_{\text{NaCl}} = (2.17\text{ g/cm}^3)(4.485\times 10^{-23}\text{ cm}^3) \approx 9.733\times 10^{-23}\text{ g}$$
+    \item Divide the molar mass $M_{\text{NaCl}}$ (grams per mole) by $m_{\text{NaCl}}$ (grams per $\text{NaCl}$ unit) to get Avogadro's number:
+    $$N_A = \frac{M_{\text{NaCl}}}{m_{\text{NaCl}}} = \frac{58.44\text{ g/mol}}{9.733\times 10^{-23}\text{ g}} \approx 6.00\times 10^{23}\text{ mol}^{-1}$$
+\end{itemize}
+
+\subsection{Boltwood and Rutherford found that radium in equilibrium with its disintegration products produced $13.6\times 10^{10}$ helium atoms per second per gram of radium. They also measured that the disintegration of $192\text{ mg}$ of radium produced $0.0824\text{ mm}^3$ of helium per day at standard temperature and pressure (STP, $0^\circ\text{C}$ at $1\text{ atm}$). Use these data to calculate:}
+
+\subsubsection{The number of helium atoms $N_H$ per $\text{cm}^3$ of gas at STP.}
+\begin{itemize}
     \item
 \end{itemize}
 
-
-\section{Placholder}
-
-
-Placholder text
-$$P^* = \arg\min_{P} \sum_{i=1}^{n-1} w(v_i, v_{i+1})$$
-
+\subsubsection{Avogadro's number $N_A$.}
+\begin{itemize}
+    \item
+\end{itemize}
 
 \end{document}
