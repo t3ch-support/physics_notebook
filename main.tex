@@ -189,6 +189,9 @@ Every atom's velocity can be split into two independent pieces:
     \item Convert the nearest-neighbor spacing to centimeters ($1\text{ \AA} = 10^{-8}\text{ cm}$): $a = 2.820\text{ \AA} = 2.820\times 10^{-8}\text{ cm}$.
     \item Picture the crystal as a 3D grid of cubes of side $a$ (volume $a^3$ each). When $\text{Na}$ and $\text{Cl}$ meet, one outer electron transfers from $\text{Na}$ to $\text{Cl}$, forming positively charged $\text{Na}^+$ and negatively charged $\text{Cl}^-$ ions. Because opposite charges attract and like charges repel, $\text{Na}^+$ and $\text{Cl}^-$ alternate at the corners in a 3D checkerboard, so each cube holds 1 ion on average and one $\text{NaCl}$ pair (2 ions) occupies 2 cubes:
     $$V_{\text{NaCl}} = 2a^3 = 2\,(2.820\times 10^{-8}\text{ cm})^3 \approx 4.485\times 10^{-23}\text{ cm}^3$$
+    \begin{center}
+        \includegraphics[width=0.6\textwidth]{images/1-11-NaCL-lattice.png}
+    \end{center}
     \item Multiply by the density $\rho_{\text{NaCl}}$ to find the mass $m_{\text{NaCl}}$ of a single $\text{NaCl}$ unit in grams:
     $$m_{\text{NaCl}} = \rho_{\text{NaCl}} \cdot V_{\text{NaCl}} = (2.17\text{ g/cm}^3)(4.485\times 10^{-23}\text{ cm}^3) \approx 9.733\times 10^{-23}\text{ g}$$
     \item Divide the molar mass $M_{\text{NaCl}}$ (grams per mole) by $m_{\text{NaCl}}$ (grams per $\text{NaCl}$ unit) to get Avogadro's number:
@@ -196,6 +199,24 @@ Every atom's velocity can be split into two independent pieces:
 \end{itemize}
 
 \subsection{Boltwood and Rutherford found that radium in equilibrium with its disintegration products produced $13.6\times 10^{10}$ helium atoms per second per gram of radium. They also measured that the disintegration of $192\text{ mg}$ of radium produced $0.0824\text{ mm}^3$ of helium per day at standard temperature and pressure (STP, $0^\circ\text{C}$ at $1\text{ atm}$). Use these data to calculate:}
+
+\textbf{Equilibrium with its disintegration products} (secular equilibrium) occurs in a radioactive decay chain when the parent nuclide has a much longer half-life than any of its intermediate daughter products. Once equilibrium is established, the rate of decay of each daughter product equals its rate of production from the parent, so their activities are all equal ($\lambda_1 N_1 = \lambda_2 N_2 = \lambda_3 N_3 = \dots$) and the amount of each intermediate product remains approximately constant over timescales short compared to the parent's half-life.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{clccc}
+\toprule
+Step & Transition & Decay Type & Half-Life & Helium Produced? \\
+\midrule
+1 & $^{226}\text{Ra} \rightarrow {}^{222}\text{Rn}$ & $\alpha$ & 1,600 years & Yes (1st He atom) \\
+2 & $^{222}\text{Rn} \rightarrow {}^{218}\text{Po}$ & $\alpha$ & 3.82 days & Yes (2nd He atom) \\
+3 & $^{218}\text{Po} \rightarrow {}^{214}\text{Pb}$ & $\alpha$ & 3.10 minutes & Yes (3rd He atom) \\
+4 & $^{214}\text{Pb} \rightarrow {}^{214}\text{Bi}$ & $\beta^-$ & 26.8 minutes & No (electron emitted) \\
+5 & $^{214}\text{Bi} \rightarrow {}^{214}\text{Po}$ & $\beta^-$ & 19.9 minutes & No (electron emitted) \\
+6 & $^{214}\text{Po} \rightarrow {}^{210}\text{Pb}$ & $\alpha$ & 164 microseconds & Yes (4th He atom) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsubsection{The number of helium atoms $N_H$ per $\text{cm}^3$ of gas at STP.}
 \begin{itemize}

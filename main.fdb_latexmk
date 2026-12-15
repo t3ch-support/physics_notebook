@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797129515.15393 "c:/Users/tech_support/Documents/git/physics_notebook/main.tex" "main.pdf" "main" 1797129515.65902 0
+["pdflatex"] 1797182182.34458 "c:/Users/tech_support/Documents/git/physics_notebook/main.tex" "main.pdf" "main" 1797182182.88514 0
   "C:/Users/tech_support/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797109411 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/tech_support/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk" 1797109414 11548 0623b3c628d17c1dc9c4768cac47db73 ""
   "C:/Users/tech_support/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1797109107 13336876 fa51d1880ff90b31d2e78e7704956747 ""
@@ -73,9 +73,10 @@
   "C:/Users/tech_support/AppData/Local/Programs/MiKTeX/tex/latex/graphics/trig.sty" 1749322634 4023 e66acf578d6b564c4670fb57ff336a7a ""
   "C:/Users/tech_support/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-pdftex.def" 1761202581 30662 bfd6e864f4ffc5018b0e2b6260c3181c ""
   "C:/Users/tech_support/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty" 1761901070 15651 9d7c62df82cb29a555c00550babfe364 ""
-  "c:/Users/tech_support/Documents/git/physics_notebook/main.tex" 1797129513 19371 89632113e18a279e7be7092480279b0f ""
-  "main.aux" 1797129515 4806 478133be0b633f7da6301f7aa659169b "pdflatex"
-  "main.tex" 1797129513 19371 89632113e18a279e7be7092480279b0f ""
+  "c:/Users/tech_support/Documents/git/physics_notebook/main.tex" 1797182181 20854 d437643ba773c42f96728e65cd02cb8c ""
+  "images/1-11-NaCL-lattice.png" 1797181397 127080 4b5f92e9eb155004d9e6335963716530 ""
+  "main.aux" 1797182182 4806 478133be0b633f7da6301f7aa659169b "pdflatex"
+  "main.tex" 1797182181 20854 d437643ba773c42f96728e65cd02cb8c ""
   (generated)
   "main.aux"
   "main.fls"
